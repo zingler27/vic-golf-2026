@@ -11,7 +11,7 @@
   <style>
     body.santa-page {
       background-color: #163028;
-      background-image: url("../images/santa-scramble/santa-scramble-bg.jpg");
+      background-image: url("../images/santa-scramble/santa-scramble-bg.jpg?v=2");
       background-size: cover;
       background-position: center top;
       background-attachment: fixed;
@@ -54,14 +54,19 @@
       padding: 1.25rem 1rem 0;
     }
 
+    .santa-page .subpage-nav {
+      background: rgba(26, 51, 40, 0.72);
+    }
+
     .scramble-hero-card {
       width: min(100%, 640px);
       text-align: center;
       padding: 1.15rem 1.4rem 1.25rem;
-      background: rgba(26, 51, 40, 0.82);
+      background: rgba(26, 51, 40, 0.55);
       border: 2px solid var(--vic-gold);
       border-radius: 4px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(2px);
     }
 
     .scramble-hero-card .eyebrow {
@@ -90,11 +95,18 @@
       padding-top: 1.25rem;
     }
 
+    .santa-page .section-card,
+    .santa-page .score-entry-card {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 8px 28px rgba(26, 51, 40, 0.12);
+    }
+
     .leader-banner {
       margin-top: 1rem;
       padding: 0.85rem 1rem;
       text-align: center;
-      background: var(--vic-green-dark);
+      background: rgba(26, 51, 40, 0.82);
       color: #fff;
       border-radius: 4px;
       font-family: var(--font-serif);
@@ -102,7 +114,7 @@
     }
 
     .leader-banner.pending {
-      background: var(--vic-cream);
+      background: rgba(247, 244, 238, 0.55);
       color: var(--vic-text-muted);
       font-family: var(--font-sans);
       font-size: 0.95rem;
@@ -120,7 +132,7 @@
       flex-direction: column;
       gap: 0.35rem;
       padding: 0.9rem 0.95rem 1rem;
-      background: var(--vic-cream);
+      background: rgba(247, 244, 238, 0.42);
       border: 1px solid var(--vic-cream-dark);
       border-radius: 4px;
     }
@@ -164,14 +176,23 @@
       border-color: var(--vic-gold-dark);
     }
 
-    .team-gross {
+    .team-net {
       font-size: 0.92rem;
       color: var(--vic-text-muted);
     }
 
-    .team-gross strong {
+    .team-net strong {
       color: var(--vic-green-dark);
       font-size: 1.05rem;
+    }
+
+    .santa-page .example-box,
+    .santa-page .payout-item {
+      background: rgba(247, 244, 238, 0.45);
+    }
+
+    .santa-page .data-table .total-cell {
+      background: rgba(197, 165, 90, 0.28);
     }
 
     .data-table tr.is-leader td {
@@ -231,7 +252,7 @@
 <body class="santa-page">
 
   <div class="snow" aria-hidden="true"></div>
-  <p class="sr-only">Cartoon of golfers in Santa hats playing through falling snow at Victoria Club, with the riverside clubhouse behind them.</p>
+  <p class="sr-only">Cartoon of eight golfers in Santa hats in falling snow at Victoria Club. One is buried headfirst in a snowbank, several are passed out, and the green-roofed clubhouse is behind them.</p>
 
   <div class="subpage">
     <nav class="subpage-nav">
@@ -243,7 +264,7 @@
       <div class="scramble-hero-card">
         <p class="eyebrow">Victoria Club · Riverside</p>
         <h2>Santa Scramble</h2>
-        <p>One-day scramble · 4 teams of 2 · Lowest gross wins</p>
+        <p>One-day scramble · 4 teams of 2 · Lowest net wins</p>
       </div>
     </header>
 
@@ -258,22 +279,22 @@
                 <th>Rank</th>
                 <th class="player-col">Team</th>
                 <th>Hcp</th>
-                <th>Net</th>
                 <th>Gross</th>
+                <th>Net</th>
               </tr>
             </thead>
             <tbody id="standingsBody"></tbody>
           </table>
         </div>
-        <p class="leader-banner pending" id="leaderBanner">Enter net scores to calculate gross. Lowest gross wins.</p>
+        <p class="leader-banner pending" id="leaderBanner">Enter gross scores to calculate net. Lowest net wins.</p>
       </section>
 
       <section class="section-card score-entry-card" id="enter-scores">
         <h3>Enter Scores</h3>
-        <p class="score-hint">Enter each team’s <strong>net</strong> score. Gross is calculated as net plus that team’s handicap. The lowest gross wins.</p>
+        <p class="score-hint">Enter each team’s <strong>gross</strong> score from the card. Net is gross minus that team’s handicap. The lowest net wins.</p>
         <div class="team-entry-grid" id="teamEntries"></div>
         <div class="example-box">
-          <strong>Example:</strong> JZ / Cliff write 72 on the card (gross) and their team handicap is 4, so enter net <strong>68</strong>. The board shows gross <strong>72</strong>.
+          <strong>Example:</strong> JZ / Cliff write <strong>72</strong> on the card. Enter gross 72. Their team handicap is 4, so the board shows net <strong>68</strong>.
         </div>
         <div class="score-actions">
           <button type="button" class="btn-clear" id="clearAllBtn">Clear all scores</button>
@@ -327,7 +348,7 @@
             <li>Write the team’s <strong>gross score</strong> on the scorecard.</li>
             <li>Each player must use <strong>3 tee shots</strong> during the round.</li>
             <li>One round, one day. Four teams of two.</li>
-            <li>Team handicap is subtracted from the card to get the net score you enter here. Gross is added back and <strong>lowest gross wins</strong>.</li>
+            <li>Enter that gross score here. Net is gross minus the team handicap, and <strong>lowest net wins</strong>.</li>
           </ul>
         </section>
 
@@ -354,8 +375,8 @@
       { id: "riley-austin", name: "Riley / Austin", handicap: 6 }
     ];
 
-    const STORAGE_KEY = "santaScramble2026";
-    const TOUCH_KEY = "santaScramble2026Touch";
+    const STORAGE_KEY = "santaScramble2026Gross";
+    const TOUCH_KEY = "santaScramble2026GrossTouch";
 
     function freshScores() {
       const scores = {};
@@ -381,8 +402,8 @@
       TEAMS.forEach(team => {
         const value = raw[team.id];
         if (value === null || value === undefined || value === "") return;
-        const net = parseInt(value, 10);
-        if (!isNaN(net) && net >= 1 && net <= 200) scores[team.id] = net;
+        const gross = parseInt(value, 10);
+        if (!isNaN(gross) && gross >= 1 && gross <= 200) scores[team.id] = gross;
       });
       return scores;
     }
@@ -401,20 +422,20 @@
 
     let scores = freshScores();
 
-    function grossFor(team, net) {
-      return net + team.handicap;
+    function netFor(team, gross) {
+      return gross - team.handicap;
     }
 
     function rankedTeams() {
       const scored = [];
       const open = [];
       TEAMS.forEach(team => {
-        const net = scores[team.id];
-        if (net === null) open.push(team);
+        const gross = scores[team.id];
+        if (gross === null) open.push(team);
         else scored.push(team);
       });
       scored.sort((a, b) => {
-        const diff = grossFor(a, scores[a.id]) - grossFor(b, scores[b.id]);
+        const diff = netFor(a, scores[a.id]) - netFor(b, scores[b.id]);
         if (diff !== 0) return diff;
         return a.name.localeCompare(b.name);
       });
@@ -422,19 +443,19 @@
     }
 
     function rankFor(team, ordered) {
-      const net = scores[team.id];
-      if (net === null) return null;
-      const gross = grossFor(team, net);
+      const gross = scores[team.id];
+      if (gross === null) return null;
+      const net = netFor(team, gross);
       let rank = 1;
       for (const other of ordered) {
         if (other.id === team.id) break;
         if (scores[other.id] === null) break;
-        if (grossFor(other, scores[other.id]) < gross) rank += 1;
+        if (netFor(other, scores[other.id]) < net) rank += 1;
       }
       const tied = ordered.some(other =>
         other.id !== team.id &&
         scores[other.id] !== null &&
-        grossFor(other, scores[other.id]) === gross
+        netFor(other, scores[other.id]) === net
       );
       return (tied ? "T" : "") + rank;
     }
@@ -446,7 +467,7 @@
       body.replaceChildren();
 
       ordered.forEach(team => {
-        const net = scores[team.id];
+        const gross = scores[team.id];
         const rank = rankFor(team, ordered);
         const tr = document.createElement("tr");
         if (rank && String(rank).replace("T", "") === "1") tr.className = "is-leader";
@@ -455,8 +476,8 @@
           rank || "—",
           team.name,
           String(team.handicap),
-          net === null ? "—" : String(net),
-          net === null ? "—" : String(grossFor(team, net))
+          gross === null ? "—" : String(gross),
+          gross === null ? "—" : String(netFor(team, gross))
         ];
         cells.forEach((text, index) => {
           const td = document.createElement("td");
@@ -473,18 +494,18 @@
       banner.classList.remove("pending");
       if (!scored.length) {
         banner.classList.add("pending");
-        banner.textContent = "Enter net scores to calculate gross. Lowest gross wins.";
+        banner.textContent = "Enter gross scores to calculate net. Lowest net wins.";
         return;
       }
 
-      const low = grossFor(scored[0], scores[scored[0].id]);
-      const leaders = scored.filter(team => grossFor(team, scores[team.id]) === low);
+      const low = netFor(scored[0], scores[scored[0].id]);
+      const leaders = scored.filter(team => netFor(team, scores[team.id]) === low);
       const names = leaders.map(team => team.name).join(" and ");
       const allIn = scored.length === TEAMS.length;
       if (leaders.length > 1) {
-        banner.textContent = (allIn ? "Tied: " : "Tied for the lead: ") + names + " — gross " + low;
+        banner.textContent = (allIn ? "Tied: " : "Tied for the lead: ") + names + " — net " + low;
       } else {
-        banner.textContent = (allIn ? "Winner: " : "Leading: ") + names + " — gross " + low;
+        banner.textContent = (allIn ? "Winner: " : "Leading: ") + names + " — net " + low;
       }
     }
 
@@ -504,70 +525,63 @@
         hcp.textContent = "Team handicap " + team.handicap;
 
         const label = document.createElement("label");
-        label.setAttribute("for", "net-" + team.id);
-        label.textContent = "Net score";
+        label.setAttribute("for", "gross-" + team.id);
+        label.textContent = "Gross score";
 
         const input = document.createElement("input");
         input.type = "number";
-        input.id = "net-" + team.id;
+        input.id = "gross-" + team.id;
         input.min = "1";
         input.max = "200";
         input.step = "1";
         input.inputMode = "numeric";
-        input.placeholder = "Net";
-        input.setAttribute("aria-label", team.name + " net score");
+        input.placeholder = "Gross";
+        input.setAttribute("aria-label", team.name + " gross score");
         if (scores[team.id] !== null) input.value = String(scores[team.id]);
-        input.addEventListener("input", () => onNetInput(team.id, input));
+        input.addEventListener("input", () => onGrossInput(team.id, input));
         input.addEventListener("blur", () => {
           input.value = scores[team.id] === null ? "" : String(scores[team.id]);
         });
 
-        const gross = document.createElement("div");
-        gross.className = "team-gross";
-        gross.id = "gross-" + team.id;
-        fillGross(gross, team);
+        const net = document.createElement("div");
+        net.className = "team-net";
+        net.id = "net-" + team.id;
+        fillNet(net, team);
 
         label.appendChild(input);
-        card.append(name, hcp, label, gross);
+        card.append(name, hcp, label, net);
         root.appendChild(card);
       });
     }
 
-    function fillGross(el, team) {
-      const net = scores[team.id];
+    function fillNet(el, team) {
+      const gross = scores[team.id];
       el.replaceChildren();
-      if (net === null) {
-        el.append("Gross ");
-        const strong = document.createElement("strong");
-        strong.textContent = "—";
-        el.appendChild(strong);
-        return;
-      }
-      el.append("Gross ");
+      el.append("Net ");
       const strong = document.createElement("strong");
-      strong.textContent = String(grossFor(team, net));
+      strong.textContent = gross === null ? "—" : String(netFor(team, gross));
       el.appendChild(strong);
     }
 
-    function refreshGrossLabels() {
+    function refreshNetLabels() {
       TEAMS.forEach(team => {
-        const el = document.getElementById("gross-" + team.id);
-        if (el) fillGross(el, team);
+        const el = document.getElementById("net-" + team.id);
+        if (el) fillNet(el, team);
       });
     }
 
-    function onNetInput(teamId, input) {
+    function onGrossInput(teamId, input) {
       const raw = input.value.trim();
       if (raw === "") {
         scores[teamId] = null;
       } else {
-        const net = parseInt(raw, 10);
-        if (isNaN(net) || net < 1 || net > 200) return;
-        scores[teamId] = net;
+        const gross = parseInt(raw, 10);
+        if (isNaN(gross) || gross < 1 || gross > 200) return;
+        scores[teamId] = gross;
       }
       saveScores(scores);
       bumpLocalTouch();
-      refreshGrossLabels();
+      refreshNetLabels();
       renderLeaderboard();
     }
 
@@ -579,10 +593,10 @@
       saveScores(scores);
       bumpLocalTouch();
       TEAMS.forEach(team => {
-        const input = document.getElementById("net-" + team.id);
+        const input = document.getElementById("gross-" + team.id);
         if (input) input.value = "";
       });
-      refreshGrossLabels();
+      refreshNetLabels();
       renderLeaderboard();
     }
 
@@ -605,11 +619,11 @@
       saveScores(scores);
       bumpLocalTouch(touchISO);
       TEAMS.forEach(team => {
-        const input = document.getElementById("net-" + team.id);
+        const input = document.getElementById("gross-" + team.id);
         if (!input) return;
         input.value = scores[team.id] === null ? "" : String(scores[team.id]);
       });
-      refreshGrossLabels();
+      refreshNetLabels();
       renderLeaderboard();
     }
 
