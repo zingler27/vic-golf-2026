@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santa Scramble | Vic Boys Tournament Series</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/vic-theme.css">
+  <style>
+    body.santa-page {
+      background-color: #163028;
+      background-image: url("../images/santa-scramble/santa-scramble-bg.jpg");
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .snow span {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+      animation-name: snowfall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snowfall {
+      to { transform: translateY(105vh); }
+    }
+
+    .santa-page .subpage {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+    }
+
+    .scramble-hero {
+      min-height: min(58vh, 520px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 1.25rem 1rem 0;
+    }
+
+    .scramble-hero-card {
+      width: min(100%, 640px);
+      text-align: center;
+      padding: 1.15rem 1.4rem 1.25rem;
+      background: rgba(26, 51, 40, 0.82);
+      border: 2px solid var(--vic-gold);
+      border-radius: 4px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .scramble-hero-card .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--vic-gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .scramble-hero-card h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    .scramble-hero-card p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.02rem;
+    }
+
+    .santa-page .tournament-page {
+      padding-top: 1.25rem;
+    }
+
+    .leader-banner {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      text-align: center;
+      background: var(--vic-green-dark);
+      color: #fff;
+      border-radius: 4px;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+    }
+
+    .leader-banner.pending {
+      background: var(--vic-cream);
+      color: var(--vic-text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    .team-entry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .team-entry {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.9rem 0.95rem 1rem;
+      background: var(--vic-cream);
+      border: 1px solid var(--vic-cream-dark);
+      border-radius: 4px;
+    }
+
+    .team-entry-name {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--vic-green-dark);
+    }
+
+    .team-entry-hcp {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--vic-gold-dark);
+    }
+
+    .team-entry label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--vic-green);
+    }
+
+    .team-entry input {
+      width: 100%;
+      margin-top: 0.25rem;
+      padding: 0.6rem 0.65rem;
+      border: 1px solid #d4cfc4;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      text-align: center;
+      background: #fff;
+    }
+
+    .team-entry input:focus {
+      outline: 2px solid var(--vic-gold);
+      border-color: var(--vic-gold-dark);
+    }
+
+    .team-gross {
+      font-size: 0.92rem;
+      color: var(--vic-text-muted);
+    }
+
+    .team-gross strong {
+      color: var(--vic-green-dark);
+      font-size: 1.05rem;
+    }
+
+    .data-table tr.is-leader td {
+      background: rgba(197, 165, 90, 0.16);
+    }
+
+    .score-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .score-actions .btn-clear {
+      padding: 0.55rem 0.95rem;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--vic-text-muted);
+      border: 1px solid var(--vic-cream-dark);
+    }
+
+    .score-actions .btn-clear:hover {
+      border-color: var(--vic-gold-dark);
+      color: var(--vic-green-dark);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    @media (max-width: 640px) {
+      body.santa-page {
+        background-attachment: scroll;
+      }
+
+      .scramble-hero {
+        min-height: 46vh;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snow { display: none; }
+    }
+  </style>
+</head>
+<body class="santa-page">
+
+  <div class="snow" aria-hidden="true"></div>
+  <p class="sr-only">Cartoon of golfers in Santa hats playing through falling snow at Victoria Club, with the riverside clubhouse behind them.</p>
+
+  <div class="subpage">
+    <nav class="subpage-nav">
+      <a href="../">&larr; Tournament Series</a>
+      <h1>Santa Scramble</h1>
+    </nav>
+
+    <header class="scramble-hero">
+      <div class="scramble-hero-card">
+        <p class="eyebrow">Victoria Club · Riverside</p>
+        <h2>Santa Scramble</h2>
+        <p>One-day scramble · 4 teams of 2 · Lowest gross wins</p>
+      </div>
+    </header>
+
+    <main class="tournament-page">
+
+      <section class="section-card" id="leaderboard">
+        <h3>Leaderboard</h3>
+        <div class="table-wrap">
+          <table class="data-table" id="standingsTable">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th class="player-col">Team</th>
+                <th>Hcp</th>
+                <th>Net</th>
+                <th>Gross</th>
+              </tr>
+            </thead>
+            <tbody id="standingsBody"></tbody>
+          </table>
+        </div>
+        <p class="leader-banner pending" id="leaderBanner">Enter net scores to calculate gross. Lowest gross wins.</p>
+      </section>
+
+      <section class="section-card score-entry-card" id="enter-scores">
+        <h3>Enter Scores</h3>
+        <p class="score-hint">Enter each team’s <strong>net</strong> score. Gross is calculated as net plus that team’s handicap. The lowest gross wins.</p>
+        <div class="team-entry-grid" id="teamEntries"></div>
+        <div class="example-box">
+          <strong>Example:</strong> JZ / Cliff write 72 on the card (gross) and their team handicap is 4, so enter net <strong>68</strong>. The board shows gross <strong>72</strong>.
+        </div>
+        <div class="score-actions">
+          <button type="button" class="btn-clear" id="clearAllBtn">Clear all scores</button>
+        </div>
+        <div class="sync-bar">
+          <span class="sync-label">Sync across devices</span>
+          <button type="button" id="exportBtn">Export JSON</button>
+          <button type="button" id="importBtn">Import JSON</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+          <p class="sync-hint"><code>santa-scramble-data.json</code> loads automatically when its <code>exportedAt</code> is newer than the last change in this browser. Export, then commit that file to publish the scores.</p>
+        </div>
+      </section>
+
+      <section class="section-card" id="teams">
+        <h3>Teams</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="player-col">Team</th>
+                <th>Handicap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="player-col">Jeremy / Mike</td>
+                <td>7</td>
+              </tr>
+              <tr>
+                <td class="player-col">JZ / Cliff</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td class="player-col">JW / Manny</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td class="player-col">Riley / Austin</td>
+                <td>6</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="two-col-info">
+        <section class="section-card" id="rules">
+          <h3>Rules</h3>
+          <p><strong>Santa Scramble.</strong> Each player tees off and the team chooses the best ball. Each player hits again from that spot, the team chooses the best ball again, and they continue that way until the ball is holed.</p>
+          <ul>
+            <li>Write the team’s <strong>gross score</strong> on the scorecard.</li>
+            <li>Each player must use <strong>3 tee shots</strong> during the round.</li>
+            <li>One round, one day. Four teams of two.</li>
+            <li>Team handicap is subtracted from the card to get the net score you enter here. Gross is added back and <strong>lowest gross wins</strong>.</li>
+          </ul>
+        </section>
+
+        <section class="section-card" id="payout">
+          <h3>Buy-in &amp; Payout</h3>
+          <p class="payout-buyin">Buy-in: $20 per person</p>
+          <div class="payout-grid">
+            <div class="payout-item">
+              <div class="place">Payout</div>
+              <div class="amount">TBD</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const TEAMS = [
+      { id: "jeremy-mike", name: "Jeremy / Mike", handicap: 7 },
+      { id: "jz-cliff", name: "JZ / Cliff", handicap: 4 },
+      { id: "jw-manny", name: "JW / Manny", handicap: 5 },
+      { id: "riley-austin", name: "Riley / Austin", handicap: 6 }
+    ];
+
+    const STORAGE_KEY = "santaScramble2026";
+    const TOUCH_KEY = "santaScramble2026Touch";
+
+    function freshScores() {
+      const scores = {};
+      TEAMS.forEach(team => { scores[team.id] = null; });
+      return scores;
+    }
+
+    function bumpLocalTouch(iso) {
+      const touch = iso && !isNaN(Date.parse(iso)) ? iso : new Date().toISOString();
+      localStorage.setItem(TOUCH_KEY, touch);
+    }
+
+    function getLocalTouchMs() {
+      const raw = localStorage.getItem(TOUCH_KEY);
+      if (!raw) return 0;
+      const ms = Date.parse(raw);
+      return isNaN(ms) ? 0 : ms;
+    }
+
+    function normalizeScores(raw) {
+      const scores = freshScores();
+      if (!raw || typeof raw !== "object") return scores;
+      TEAMS.forEach(team => {
+        const value = raw[team.id];
+        if (value === null || value === undefined || value === "") return;
+        const net = parseInt(value, 10);
+        if (!isNaN(net) && net >= 1 && net <= 200) scores[team.id] = net;
+      });
+      return scores;
+    }
+
+    function loadScores() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return normalizeScores(JSON.parse(saved));
+      } catch (e) {}
+      return freshScores();
+    }
+
+    function saveScores(scores) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(scores));
+    }
+
+    let scores = freshScores();
+
+    function grossFor(team, net) {
+      return net + team.handicap;
+    }
+
+    function rankedTeams() {
+      const scored = [];
+      const open = [];
+      TEAMS.forEach(team => {
+        const net = scores[team.id];
+        if (net === null) open.push(team);
+        else scored.push(team);
+      });
+      scored.sort((a, b) => {
+        const diff = grossFor(a, scores[a.id]) - grossFor(b, scores[b.id]);
+        if (diff !== 0) return diff;
+        return a.name.localeCompare(b.name);
+      });
+      return scored.concat(open);
+    }
+
+    function rankFor(team, ordered) {
+      const net = scores[team.id];
+      if (net === null) return null;
+      const gross = grossFor(team, net);
+      let rank = 1;
+      for (const other of ordered) {
+        if (other.id === team.id) break;
+        if (scores[other.id] === null) break;
+        if (grossFor(other, scores[other.id]) < gross) rank += 1;
+      }
+      const tied = ordered.some(other =>
+        other.id !== team.id &&
+        scores[other.id] !== null &&
+        grossFor(other, scores[other.id]) === gross
+      );
+      return (tied ? "T" : "") + rank;
+    }
+
+    function renderLeaderboard() {
+      const body = document.getElementById("standingsBody");
+      const ordered = rankedTeams();
+      const scored = ordered.filter(team => scores[team.id] !== null);
+      body.replaceChildren();
+
+      ordered.forEach(team => {
+        const net = scores[team.id];
+        const rank = rankFor(team, ordered);
+        const tr = document.createElement("tr");
+        if (rank && String(rank).replace("T", "") === "1") tr.className = "is-leader";
+
+        const cells = [
+          rank || "—",
+          team.name,
+          String(team.handicap),
+          net === null ? "—" : String(net),
+          net === null ? "—" : String(grossFor(team, net))
+        ];
+        cells.forEach((text, index) => {
+          const td = document.createElement("td");
+          td.textContent = text;
+          if (index === 0) td.className = "rank-cell";
+          if (index === 1) td.className = "player-col";
+          if (index === 4) td.className = "total-cell";
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+
+      const banner = document.getElementById("leaderBanner");
+      banner.classList.remove("pending");
+      if (!scored.length) {
+        banner.classList.add("pending");
+        banner.textContent = "Enter net scores to calculate gross. Lowest gross wins.";
+        return;
+      }
+
+      const low = grossFor(scored[0], scores[scored[0].id]);
+      const leaders = scored.filter(team => grossFor(team, scores[team.id]) === low);
+      const names = leaders.map(team => team.name).join(" and ");
+      const allIn = scored.length === TEAMS.length;
+      if (leaders.length > 1) {
+        banner.textContent = (allIn ? "Tied: " : "Tied for the lead: ") + names + " — gross " + low;
+      } else {
+        banner.textContent = (allIn ? "Winner: " : "Leading: ") + names + " — gross " + low;
+      }
+    }
+
+    function renderEntries() {
+      const root = document.getElementById("teamEntries");
+      root.replaceChildren();
+      TEAMS.forEach(team => {
+        const card = document.createElement("div");
+        card.className = "team-entry";
+
+        const name = document.createElement("div");
+        name.className = "team-entry-name";
+        name.textContent = team.name;
+
+        const hcp = document.createElement("div");
+        hcp.className = "team-entry-hcp";
+        hcp.textContent = "Team handicap " + team.handicap;
+
+        const label = document.createElement("label");
+        label.setAttribute("for", "net-" + team.id);
+        label.textContent = "Net score";
+
+        const input = document.createElement("input");
+        input.type = "number";
+        input.id = "net-" + team.id;
+        input.min = "1";
+        input.max = "200";
+        input.step = "1";
+        input.inputMode = "numeric";
+        input.placeholder = "Net";
+        input.setAttribute("aria-label", team.name + " net score");
+        if (scores[team.id] !== null) input.value = String(scores[team.id]);
+        input.addEventListener("input", () => onNetInput(team.id, input));
+        input.addEventListener("blur", () => {
+          input.value = scores[team.id] === null ? "" : String(scores[team.id]);
+        });
+
+        const gross = document.createElement("div");
+        gross.className = "team-gross";
+        gross.id = "gross-" + team.id;
+        fillGross(gross, team);
+
+        label.appendChild(input);
+        card.append(name, hcp, label, gross);
+        root.appendChild(card);
+      });
+    }
+
+    function fillGross(el, team) {
+      const net = scores[team.id];
+      el.replaceChildren();
+      if (net === null) {
+        el.append("Gross ");
+        const strong = document.createElement("strong");
+        strong.textContent = "—";
+        el.appendChild(strong);
+        return;
+      }
+      el.append("Gross ");
+      const strong = document.createElement("strong");
+      strong.textContent = String(grossFor(team, net));
+      el.appendChild(strong);
+    }
+
+    function refreshGrossLabels() {
+      TEAMS.forEach(team => {
+        const el = document.getElementById("gross-" + team.id);
+        if (el) fillGross(el, team);
+      });
+    }
+
+    function onNetInput(teamId, input) {
+      const raw = input.value.trim();
+      if (raw === "") {
+        scores[teamId] = null;
+      } else {
+        const net = parseInt(raw, 10);
+        if (isNaN(net) || net < 1 || net > 200) return;
+        scores[teamId] = net;
+      }
+      saveScores(scores);
+      bumpLocalTouch();
+      refreshGrossLabels();
+      renderLeaderboard();
+    }
+
+    function clearAll() {
+      const any = TEAMS.some(team => scores[team.id] !== null);
+      if (!any) return;
+      if (!confirm("Clear all Santa Scramble scores in this browser?")) return;
+      scores = freshScores();
+      saveScores(scores);
+      bumpLocalTouch();
+      TEAMS.forEach(team => {
+        const input = document.getElementById("net-" + team.id);
+        if (input) input.value = "";
+      });
+      refreshGrossLabels();
+      renderLeaderboard();
+    }
+
+    function exportData() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        scores: scores
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "santa-scramble-data.json";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function applyScores(next, touchISO) {
+      scores = normalizeScores(next);
+      saveScores(scores);
+      bumpLocalTouch(touchISO);
+      TEAMS.forEach(team => {
+        const input = document.getElementById("net-" + team.id);
+        if (!input) return;
+        input.value = scores[team.id] === null ? "" : String(scores[team.id]);
+      });
+      refreshGrossLabels();
+      renderLeaderboard();
+    }
+
+    function importFromFile(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const raw = JSON.parse(reader.result);
+          if (!raw || typeof raw.scores !== "object") {
+            alert("Invalid file: need an object with a scores map.");
+            return;
+          }
+          if (!confirm("Replace Santa Scramble scores in this browser with the imported file?")) return;
+          applyScores(raw.scores, raw.exportedAt || null);
+        } catch (err) {
+          alert("Could not read JSON.");
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    async function tryLoadRemoteData() {
+      try {
+        const res = await fetch("santa-scramble-data.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const raw = await res.json();
+        if (!raw || typeof raw.scores !== "object") return;
+        const remoteMs = Date.parse(raw.exportedAt || "") || 0;
+        if (remoteMs > getLocalTouchMs()) {
+          applyScores(raw.scores, raw.exportedAt || new Date().toISOString());
+        }
+      } catch (e) {}
+    }
+
+    function makeSnow() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const root = document.querySelector(".snow");
+      for (let i = 0; i < 28; i++) {
+        const flake = document.createElement("span");
+        const size = 3 + Math.random() * 7;
+        flake.style.left = (Math.random() * 100) + "%";
+        flake.style.width = size + "px";
+        flake.style.height = size + "px";
+        flake.style.opacity = String(0.4 + Math.random() * 0.5);
+        flake.style.animationDuration = (7 + Math.random() * 11) + "s";
+        flake.style.animationDelay = (-Math.random() * 16) + "s";
+        root.appendChild(flake);
+      }
+    }
+
+    window.onload = async function () {
+      scores = loadScores();
+      makeSnow();
+      renderEntries();
+      renderLeaderboard();
+      document.getElementById("clearAllBtn").addEventListener("click", clearAll);
+      document.getElementById("exportBtn").addEventListener("click", exportData);
+      document.getElementById("importBtn").addEventListener("click", function () {
+        document.getElementById("importFileInput").click();
+      });
+      document.getElementById("importFileInput").addEventListener("change", importFromFile);
+      await tryLoadRemoteData();
+    };
+  </script>
+</body>
+</html>
